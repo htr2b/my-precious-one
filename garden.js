@@ -236,7 +236,7 @@ function resize(){
   updateCount()
   for(let i=0;i<3;i++){
     const el=document.createElement('canvas')
-    el.className='flying'
+    el.className='flying butterfly'+i
     const size=Math.min(w*.085,[67,49,33][i])
     el.style.cssText='width:'+size+'px;left:'+ [15,78,85][i]+'%;top:'+ [35,24,41][i]+'%;animation-delay:-'+i*3+'s'
     setup(el,80,80,2)
@@ -314,5 +314,6 @@ let timer
 window.onresize=()=>{clearTimeout(timer);timer=setTimeout(resize,160)}
 resize()
 resume()
+
 
 

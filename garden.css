@@ -33,9 +33,9 @@ main{top:29%}.brand{gap:4px}
 @media(prefers-reduced-motion:reduce){.flying{animation:none}}
 #garden{isolation:isolate}
 @media(max-width:760px){
-.flying:nth-last-child(3){top:43%!important;left:9%!important}
-.flying:nth-last-child(2){top:18%!important}
-.flying:last-child{top:44%!important}
+.butterfly0{top:43%!important;left:9%!important}
+.butterfly1{top:18%!important}
+.butterfly2{top:44%!important}
 }
 @media(max-height:510px){
 header{padding:10px 3vw}
@@ -45,3 +45,4 @@ button{width:34px;height:34px}
 p{font-size:14px}
 .count{padding:6px 15px;font-size:14px}
 }
+
