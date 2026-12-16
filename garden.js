@@ -157,18 +157,9 @@ function landscape(){
     c.fillStyle=gradient(0,.58*h,0,.9*h,['#bcd7be88','#a2c7a799','#96b885','#749956'][i],'#326444')
     c.fill()
   }
-  for(let i=0;i<w*1.2;i++){
-    const x=range(0,w),y=h*range(.63,1)
-    oval(x,y,range(1,5),range(1,4),['#fffdd777','#ffbe8d88','#fff9ec88'][i%3])
-  }
   for(let i=0;i<w*.75;i++){
     const x=range(0,w),y=range(.82,1.12)*h
     leaf(x,y,range(-.63,.63),range(.07,.25)*h,range(3,14),['#b6cb68','#669f57','#8cb862'][i%3])
-    if(i%4===0){
-      const l=range(.12,.32)*h
-      shape('M'+x+' '+y+'q-7 -50 0 -'+l,null,'#72974d',1.3)
-      for(let k=0;k<7;k++)oval(x+range(-7,7),y-l+k*4,2.5,4,i%8?'#fff8ca':'#c1a2d7',range(-1,1))
-    }
   }
 }
 let plants=[],slots=[],age=0,count=0,next=1000,paused=false
@@ -191,11 +182,12 @@ function drawPlant(f,progress){
   const open=clamp((progress-.45)/.55)
   if(open)drawHead(x,-len,r*open*open*(3-2*open),t,x/r*.55+(1-open)*.28)
 }
-function plant(slot,t,initial){
+function plant(index){
+  const slot=slots[index%slots.length],t=index%types.length
   const {x,y,r}=slot
   const el=document.createElement('canvas')
   const l=h-y,tilt=range(-.63,.63)*r
-  const f={el,r,t,l,tilt,green:['#508943','#729f4d','#468453','#87af50'][t%4],start:age}
+  const f={el,r,t,l,tilt,green:['#508943','#729f4d','#468453','#87af50'][t%4],start:(index+1)*1000}
   el.className='plant'
   el.style.cssText='width:'+4*r+'px;height:'+(l+r)+'px;left:'+(x-2*r-tilt)+'px;z-index:'+Math.round(y)
   setup(el,4*r,l+r)
@@ -205,16 +197,16 @@ function plant(slot,t,initial){
     old.animate([{opacity:1},{opacity:0}],{duration:1300}).onfinish=()=>old.remove()
   }
   slot.old=el
-  if(initial)drawPlant(f,1)
-  else plants.push(f)
+  const progress=(age-f.start)/4800
+  drawPlant(f,progress)
+  if(progress<1)plants.push(f)
 }
-let cursor=0
 function resize(){
   seed=137
   w=innerWidth;h=innerHeight;dpr=Math.min(2,Math.max(1.5,devicePixelRatio))
   garden.replaceChildren()
   landscape()
-  plants=[];slots=[];cursor=0
+  plants=[];slots=[]
   const base=Math.min(h*.069,w*.095,82)
   for(let row=0;row<3;row++){
     const n=Math.ceil(w/(base*[1.15,1.63,1.55][row]))
@@ -225,14 +217,14 @@ function resize(){
       const r=base*range(.83,1.14)*[.71,1.07,1.2][row]
       const slot={x,y,r}
       slots.push(slot)
-      plant(slot,(i*7+row*4)%11,true)
     }
   }
   for(let i=slots.length-1;i>0;i--){
     let j=Math.floor(rand()*(i+1))
     ;[slots[i],slots[j]]=[slots[j],slots[i]]
   }
-  if(!count)count=slots.length
+  // Restore only the flowers already planted, at their current growth stage.
+  for(let i=Math.max(0,count-slots.length);i<count;i++)plant(i)
   updateCount()
   for(let i=0;i<3;i++){
     const el=document.createElement('canvas')
@@ -265,7 +257,7 @@ function frame(now){
     previous=now
     if(age>=next){
       next+=1000
-      plant(slots[cursor++%slots.length],count++%11,false)
+      plant(count++)
       updateCount()
       if(music)playNote()
     }

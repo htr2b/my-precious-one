@@ -3,9 +3,7 @@
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;color:#244d49;background:linear-gradient(#b5dfea,#ddf1ef 28%,#fff4d9 57%,#ffd9bc 75%);height:100dvh;font:16px 'Segoe UI',sans-serif}
 #field,#garden{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
-header{position:relative;display:flex;align-items:center;gap:12px;padding:clamp(18px,3vw,46px) 4vw}
-.brand{margin-right:auto;display:flex;align-items:center;font: bold clamp(21px,2vw,32px) Garden,serif;letter-spacing:-.04em;gap:8px}
-.brand svg{width:1.18em}
+header{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:clamp(18px,3vw,46px) 4vw}
 button,.count{display:flex;align-items:center;justify-content:center;border-radius:40px;background:#ffffffe0;border:1px solid #fff9;color:inherit;box-shadow:0 4px 16px #21483912}
 button{width:46px;height:46px;background:#ffffff66;cursor:pointer}
 button:hover{background:#fffb}
@@ -13,7 +11,7 @@ button svg{width:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-line
 [aria-pressed=false] .on,[aria-pressed=true] .off{display:none}
 main{position:absolute;top:30%;transform:translateY(-50%);width:100%;text-align:center}
 .heart{width:clamp(65px,7vw,98px)}
-h1{font:normal min(11vw,17vh,170px)/1 Garden,serif;letter-spacing:-.055em;margin:0 0 .14em}
+h1{font:normal min(7vw,13vh,118px)/1 Garden,serif;letter-spacing:-.055em;margin:0 0 .14em}
 em{color:#d66673}
 p{margin:0;font-size:clamp(16px,1.45vw,23px);letter-spacing:.018em;color:#446561}
 .count{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);padding:11px 21px;gap:5px;font-size:16px;font-weight:500;white-space:nowrap}
@@ -27,22 +25,23 @@ p{margin:0;font-size:clamp(16px,1.45vw,23px);letter-spacing:.018em;color:#446561
 .paused *{animation-play-state:paused!important}
 @media(max-width:650px){
 header{gap:8px}button{width:39px;height:39px}
-h1{font-size:min(20vw,14vh)}
-main{top:29%}.brand{gap:4px}
+h1{font-size:min(9.8vw,11vh)}
+main{top:29%}
 }
 @media(prefers-reduced-motion:reduce){.flying{animation:none}}
 #garden{isolation:isolate}
 @media(max-width:760px){
-.butterfly0{top:43%!important;left:9%!important}
-.butterfly1{top:18%!important}
+.butterfly0{top:46%!important;left:9%!important}
+.butterfly1{top:16%!important}
 .butterfly2{top:44%!important}
 }
 @media(max-height:510px){
 header{padding:10px 3vw}
-.brand{font-size:19px}
 button{width:34px;height:34px}
 .heart{display:none}
 p{font-size:14px}
 .count{padding:6px 15px;font-size:14px}
 }
 
+
+@media(min-width:761px){.butterfly0{left:5%!important}.butterfly1{left:88%!important}}
